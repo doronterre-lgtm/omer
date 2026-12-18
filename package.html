@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>אתר בכיס: תשלום לחבילה</title>
+<style>
+  :root { --ink:#111827; --muted:#4b5563; --line:#d1d5db; --accent:#1d4ed8; --accent-ink:#ffffff; --bg:#ffffff; --soft:#f3f4f6; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 18px; }
+  body { font-family: 'Heebo', 'Open Sans', system-ui, sans-serif; background: var(--soft); color: var(--ink); line-height: 1.6; }
+  a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  header { background: var(--bg); padding: 16px 20px; border-bottom: 1px solid var(--line); }
+  .brand { font-weight: 800; font-size: 1.3rem; color: var(--ink); text-decoration: none; }
+  main { max-width: 640px; margin: 32px auto; padding: 0 20px; }
+  .card { background: var(--bg); border: 1px solid var(--line); border-radius: 20px; padding: 28px 24px; }
+  h1 { font-size: 1.7rem; margin-bottom: 6px; }
+  .price { font-size: 2rem; font-weight: 800; margin: 8px 0 18px; }
+  .price small { font-size: 1rem; color: var(--muted); font-weight: 500; }
+  h2 { font-size: 1.2rem; margin: 24px 0 10px; }
+  ol { padding-inline-start: 22px; display: grid; gap: 8px; font-size: 1.05rem; }
+  .bit { background: var(--soft); border-radius: 14px; padding: 18px; margin-top: 18px; }
+  .bit strong { font-size: 1.4rem; direction: ltr; display: inline-block; }
+  .note { color: var(--muted); font-size: 1rem; margin-top: 16px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; background: var(--accent); color: var(--accent-ink); border-radius: 999px; padding: 12px 26px; font-weight: 700; text-decoration: none; margin-top: 22px; width: 100%; }
+  .back { display: inline-block; margin: 18px 0; color: var(--ink); }
+  @media (max-width: 640px) { html { font-size: 17px; } main { margin: 20px auto; } .card { padding: 22px 18px; } }
+</style>
+</head>
+<body>
+  <header><a class="brand" href="my-services-sketch-accessible.html">אתר בכיס</a></header>
+  <main>
+    <a class="back" href="my-services-sketch-accessible.html">חזרה לחבילות</a>
+    <section class="card" aria-live="polite">
+      <h1 id="name">חבילה</h1>
+      <p class="price" id="price"></p>
+      <p id="desc"></p>
+
+      <h2>איך משלמים</h2>
+      <ol>
+        <li>פותחים את אפליקציית ביט.</li>
+        <li>בוחרים שליחת כסף ומזינים את המספר למטה.</li>
+        <li>מזינים את הסכום של החבילה שנבחרה.</li>
+        <li>שולחים אישור תשלום בוואטסאפ, ומתחילים לבנות.</li>
+      </ol>
+
+      <div class="bit">
+        <p>תשלום בביט למספר:</p>
+        <strong>054-568-4796</strong>
+      </div>
+
+      <p class="note">אנחנו לא מקבלים כרטיס אשראי. התשלום מתבצע רק בביט.</p>
+      <p class="note">אחרי התשלום, שלח אישור בוואטסאפ למספר 054-568-4796.</p>
+      <a class="btn" id="wa" href="https://wa.me/972545684796">שליחת הודעה בוואטסאפ</a>
+    </section>
+  </main>
+  <script>
+    const packages = {
+      site:  { name: "אתר מקוון", price: "₪200", desc: "תשלום חד-פעמי לבנייה. עד 5 עמודים, עיצוב מותאם לנייד, וכפתור וואטסאפ וטופס יצירת קשר." },
+      maint: { name: "תחזוקה חודשית", price: "₪500", desc: "לחודש, למשך 36 חודשים. עדכונים קטנים, בדיקות שוטפות וגיבוי חודשי." },
+      full:  { name: "חבילה מלאה", price: "₪1,200", desc: "תשלום חד-פעמי לבנייה. עד 8 עמודים, הדרכה אישית לניהול התוכן וחודש תמיכה." }
+    };
+    const key = new URLSearchParams(location.search).get("p");
+    const pkg = packages[key] || packages.site;
+    document.title = "תשלום: " + pkg.name;
+    document.getElementById("name").textContent = pkg.name;
+    document.getElementById("price").innerHTML = pkg.price + " <small>לתשלום בביט</small>";
+    document.getElementById("desc").textContent = pkg.desc;
+    const text = "שלום, שילמתי את המקדמה לחבילה: " + pkg.name;
+    document.getElementById("wa").href = "https://wa.me/972545684796?text=" + encodeURIComponent(text);
+  </script>
+</body>
+</html>
